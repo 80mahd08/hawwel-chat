@@ -8,7 +8,7 @@ const dotenv = require("dotenv");
 dotenv.config({ path: ".env" });
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const PORT = process.env.CHAT_PORT || 3001;
+const PORT = process.env.PORT || 3001;
 
 if (!MONGODB_URI) {
   process.exit(1);
@@ -127,4 +127,6 @@ io.on("connection", (socket) => {
   });
 });
 
-httpServer.listen(PORT);
+httpServer.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
